@@ -131,3 +131,4 @@ Program telah diuji menggunakan 3 skenario transaksi yang berbeda untuk memastik
 3. Buka file `Kasir_Alat_Tulis.fprg` melalui menu **File > Open**.
 4. Klik ikon **Run** (tombol Play berwarna hijau) atau tekan tombol `F5` pada keyboard.
 5. Masukkan data input sesuai petunjuk yang muncul pada jendela konsol.
+  ## NOTE FILE HTML UNTUK MENCOBA VIA WEB JANGAN DI SATUKAN KE Flowgorithm ##
