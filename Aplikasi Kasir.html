@@ -3,174 +3,665 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sistem Kasir Toko Alat Tulis</title>
+    <title>NRF Stationery POS — Sistem Kasir Alat Tulis</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: #f1f5f9;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
+        :root {
+            --bg-app: #f1f5f9;
+            --bg-card: #ffffff;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --success: #10b981;
+            --success-hover: #059669;
+            --danger: #ef4444;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
         }
-        .card {
-            background: white;
-            width: 100%;
-            max-width: 420px;
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-            overflow: hidden;
-        }
-        .header {
-            background: #1e293b;
-            color: white;
-            padding: 18px;
-            text-align: center;
-            font-size: 1.2rem;
-            font-weight: bold;
-            letter-spacing: 0.5px;
-        }
-        .content {
-            padding: 20px;
-        }
-        .form-group {
-            margin-bottom: 14px;
-        }
-        label {
-            display: block;
-            font-size: 0.9rem;
-            color: #334155;
-            margin-bottom: 5px;
-            font-weight: 600;
-        }
-        input {
-            width: 100%;
-            padding: 10px;
-            border: 1px solid #cbd5e1;
-            border-radius: 6px;
-            font-size: 1rem;
+
+        * {
             box-sizing: border-box;
+            margin: 0;
+            padding: 0;
         }
-        input:focus {
-            outline: none;
-            border-color: #2563eb;
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-app);
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
         }
-        button {
-            width: 100%;
-            padding: 11px;
-            border: none;
-            border-radius: 6px;
-            font-size: 1rem;
-            font-weight: bold;
-            cursor: pointer;
-            transition: opacity 0.2s;
-        }
-        button:hover { opacity: 0.9; }
-        .btn-primary { background: #2563eb; color: white; margin-bottom: 15px; }
-        .btn-success { background: #16a34a; color: white; }
-        .btn-reset { background: #64748b; color: white; margin-top: 8px; }
-        .summary {
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 14px;
-            margin-bottom: 16px;
-        }
-        .summary-row {
+
+        /* Top Navbar */
+        .navbar {
+            background: #0f172a;
+            color: white;
+            padding: 14px 28px;
             display: flex;
             justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        .brand-badge {
+            background: var(--primary);
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        .clock {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1020px;
+            width: 100%;
+            margin: 28px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1.25fr 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 820px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: var(--bg-card);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+            border: 1px solid var(--border);
+        }
+
+        .panel-title {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            color: var(--text-main);
+        }
+
+        /* Quick Pick Catalog */
+        .quick-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .quick-item {
+            background: #f8fafc;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 10px;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .quick-item:hover {
+            border-color: var(--primary);
+            background: #eff6ff;
+            transform: translateY(-2px);
+        }
+
+        .quick-item-name {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .quick-item-price {
+            font-size: 0.78rem;
+            color: var(--primary);
+            font-weight: 600;
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Form Inputs */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 14px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #334155;
             margin-bottom: 6px;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+        }
+
+        /* Stepper Qty */
+        .qty-control {
+            display: flex;
+            align-items: center;
+            border: 1.5px solid var(--border);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .qty-btn {
+            background: #f8fafc;
+            border: none;
+            width: 40px;
+            height: 42px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            color: var(--text-main);
+            transition: background 0.15s;
+        }
+
+        .qty-btn:hover { background: #e2e8f0; }
+
+        .qty-control input {
+            border: none;
+            text-align: center;
+            font-weight: 600;
+            padding: 10px 4px;
+            border-radius: 0;
+        }
+
+        .qty-control input:focus { box-shadow: none; }
+
+        /* Promo Info Banner */
+        .promo-banner {
+            background: #f0fdf4;
+            border: 1px dashed #86efac;
+            border-radius: 10px;
+            padding: 12px 14px;
+            font-size: 0.82rem;
+            color: #166534;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 8px;
+        }
+
+        /* Receipt Panel (Right) */
+        .receipt {
+            background: #ffffff;
+            border-top: 5px solid var(--primary);
+        }
+
+        .receipt-header {
+            text-align: center;
+            border-bottom: 1.5px dashed var(--border);
+            padding-bottom: 14px;
+            margin-bottom: 16px;
+        }
+
+        .receipt-header h3 {
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+        }
+
+        .receipt-header p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .receipt-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 14px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .receipt-item-title {
+            font-weight: 600;
             font-size: 0.95rem;
         }
-        .summary-total {
-            border-top: 1px dashed #cbd5e1;
-            padding-top: 8px;
+
+        .receipt-item-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .calc-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: #475569;
+        }
+
+        .discount-badge {
+            background: #dcfce7;
+            color: #15803d;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 2px 7px;
+            border-radius: 99px;
+            margin-left: 6px;
+        }
+
+        .total-box {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 14px 16px;
+            margin: 14px 0 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid var(--border);
+        }
+
+        .total-label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .total-amount {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.45rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        /* Quick Cash Buttons */
+        .cash-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
             margin-top: 8px;
-            font-weight: bold;
-            font-size: 1.1rem;
-            color: #1d4ed8;
+            margin-bottom: 16px;
         }
-        .result-box {
-            margin-top: 15px;
-            padding: 12px;
-            border-radius: 6px;
-            text-align: center;
-            font-weight: bold;
+
+        .chip {
+            background: #f1f5f9;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 6px 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            color: #334155;
+            transition: all 0.15s;
+        }
+
+        .chip:hover {
+            background: #e2e8f0;
+            color: #0f172a;
+        }
+
+        .chip-exact {
+            background: #eff6ff;
+            border-color: #bfdbfe;
+            color: var(--primary);
+        }
+
+        /* Action Buttons */
+        .btn-pay {
+            width: 100%;
+            padding: 13px;
+            background: var(--success);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-pay:hover { background: var(--success-hover); }
+        .btn-pay:active { transform: scale(0.99); }
+
+        .btn-reset {
+            width: 100%;
+            padding: 10px;
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.15s;
+        }
+
+        .btn-reset:hover {
+            background: #f8fafc;
+            color: var(--danger);
+            border-color: #fecaca;
+        }
+
+        /* Status Result Box */
+        .status-card {
+            margin-top: 16px;
+            padding: 14px;
+            border-radius: 10px;
             display: none;
+            animation: fadeIn 0.25s ease;
         }
-        .success { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
-        .error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+        .status-success {
+            background: #ecfdf5;
+            border: 1px solid #6ee7b7;
+            color: #065f46;
+        }
+
+        .status-error {
+            background: #fef2f2;
+            border: 1px solid #fca5a5;
+            color: #991b1b;
+        }
+
+        .status-title {
+            font-weight: 700;
+            font-size: 0.92rem;
+            margin-bottom: 4px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .status-amount {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .btn-print {
+            margin-top: 10px;
+            background: #065f46;
+            color: white;
+            border: none;
+            padding: 7px 12px;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+        }
+
+        /* Toast Notification */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            background: #1e293b;
+            color: white;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 0.88rem;
+            font-weight: 500;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Print Styling */
+        @media print {
+            body * { visibility: hidden; }
+            .receipt, .receipt * { visibility: visible; }
+            .receipt {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-shadow: none;
+                border: none;
+            }
+            .cash-chips, .btn-pay, .btn-reset, .btn-print { display: none !important; }
+        }
     </style>
 </head>
 <body>
 
-<div class="card">
-    <div class="header">KASIR TOKO ALAT TULIS</div>
-    <div class="content">
-        <div class="form-group">
-            <label>Nama Barang</label>
-            <input type="text" id="namaBarang" placeholder="Contoh: Buku Tulis Campus">
-        </div>
-        <div class="form-group">
-            <label>Harga Satuan (Rp)</label>
-            <input type="number" id="hargaBarang" placeholder="Contoh: 15000">
-        </div>
-        <div class="form-group">
-            <label>Jumlah Pembelian</label>
-            <input type="number" id="jumlahBeli" placeholder="Contoh: 4">
-        </div>
-        <button class="btn-primary" onclick="hitungTotal()">Hitung Tagihan</button>
-
-        <div class="summary">
-            <div class="summary-row">
-                <span>Subtotal:</span>
-                <span id="txtSubtotal">Rp 0</span>
-            </div>
-            <div class="summary-row">
-                <span>Diskon:</span>
-                <span id="txtDiskon">Rp 0 (0%)</span>
-            </div>
-            <div class="summary-row summary-total">
-                <span>Total Bayar:</span>
-                <span id="txtTotal">Rp 0</span>
-            </div>
-        </div>
-
-        <div class="form-group">
-            <label>Uang Dibayarkan (Rp)</label>
-            <input type="number" id="uangBayar" placeholder="Masukkan uang pelanggan">
-        </div>
-        <button class="btn-success" onclick="prosesBayar()">Proses Pembayaran</button>
-        <button class="btn-reset" onclick="resetForm()">Reset Transaksi</button>
-
-        <div id="statusBox" class="result-box"></div>
+<nav class="navbar">
+    <div class="brand">
+        <span class="brand-badge">POS</span>
+        <span>Toko Alat Tulis Sejahtera</span>
     </div>
-</div>
+    <div class="clock" id="liveClock">--:--:--</div>
+</nav>
+
+<main class="container">
+    <!-- Panel Kiri: Input Transaksi -->
+    <section class="panel">
+        <div class="panel-title">
+            <span>Pilih Cepat (Katalog Uji)</span>
+            <span style="font-size: 0.75rem; color: var(--text-muted); font-weight: 500;">Klik untuk isi otomatis</span>
+        </div>
+
+        <div class="quick-grid">
+            <button type="button" class="quick-item" onclick="pilihBarang('Buku Tulis Campus', 15000, 4)">
+                <div class="quick-item-name">Buku Tulis Campus</div>
+                <div class="quick-item-price">Rp 15.000</div>
+            </button>
+            <button type="button" class="quick-item" onclick="pilihBarang('Paket Spidol Warna', 40000, 3)">
+                <div class="quick-item-name">Paket Spidol Warna</div>
+                <div class="quick-item-price">Rp 40.000</div>
+            </button>
+            <button type="button" class="quick-item" onclick="pilihBarang('Kertas A4 1 Rim', 55000, 5)">
+                <div class="quick-item-name">Kertas A4 1 Rim</div>
+                <div class="quick-item-price">Rp 55.000</div>
+            </button>
+            <button type="button" class="quick-item" onclick="pilihBarang('Pulpen Gel Box', 32000, 2)">
+                <div class="quick-item-name">Pulpen Gel Box</div>
+                <div class="quick-item-price">Rp 32.000</div>
+            </button>
+            <button type="button" class="quick-item" onclick="pilihBarang('Kalkulator Scientific', 145000, 1)">
+                <div class="quick-item-name">Kalkulator Scientific</div>
+                <div class="quick-item-price">Rp 145.000</div>
+            </button>
+            <button type="button" class="quick-item" onclick="pilihBarang('Tinta Printer 1 Set', 280000, 1)">
+                <div class="quick-item-name">Tinta Printer 1 Set</div>
+                <div class="quick-item-price">Rp 280.000</div>
+            </button>
+        </div>
+
+        <div class="panel-title">Detail Input Barang</div>
+
+        <div class="form-group">
+            <label for="namaBarang">Nama Barang</label>
+            <input type="text" id="namaBarang" placeholder="Ketik nama alat tulis..." oninput="updateLive()">
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="hargaBarang">Harga Satuan (Rp)</label>
+                <input type="number" id="hargaBarang" placeholder="0" min="0" oninput="updateLive()">
+            </div>
+            <div class="form-group">
+                <label for="jumlahBeli">Jumlah Beli</label>
+                <div class="qty-control">
+                    <button type="button" class="qty-btn" onclick="ubahJumlah(-1)">−</button>
+                    <input type="number" id="jumlahBeli" value="1" min="1" oninput="updateLive()">
+                    <button type="button" class="qty-btn" onclick="ubahJumlah(1)">+</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="promo-banner">
+            <span>🏷️ <strong>Promo Otomatis:</strong> Belanja ≥ Rp 100rb (Diskon 8%) | ≥ Rp 250rb (Diskon 15%)</span>
+        </div>
+    </section>
+
+    <!-- Panel Kanan: Struk & Pembayaran -->
+    <section class="panel receipt">
+        <div class="receipt-header">
+            <h3>STRUK PEMBAYARAN</h3>
+            <p id="trxId">TRX-#0000 • Kasir: Admin</p>
+        </div>
+
+        <div class="receipt-item">
+            <div>
+                <div class="receipt-item-title" id="strukNama">Belum ada barang</div>
+                <div class="receipt-item-sub" id="strukDetail">0 x Rp 0</div>
+            </div>
+            <div style="font-weight: 600; font-family: 'JetBrains Mono', monospace;" id="strukSubtotalAtas">Rp 0</div>
+        </div>
+
+        <div class="calc-row">
+            <span>Subtotal</span>
+            <span id="txtSubtotal" style="font-family: 'JetBrains Mono', monospace;">Rp 0</span>
+        </div>
+        <div class="calc-row">
+            <span>Diskon <span class="discount-badge" id="badgeDiskon">0%</span></span>
+            <span id="txtDiskon" style="color: #15803d; font-family: 'JetBrains Mono', monospace;">- Rp 0</span>
+        </div>
+
+        <div class="total-box">
+            <span class="total-label">TOTAL BAYAR</span>
+            <span class="total-amount" id="txtTotal">Rp 0</span>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 6px;">
+            <label for="uangBayar">Uang Tunai Diterima (Rp)</label>
+            <input type="number" id="uangBayar" placeholder="Masukkan nominal uang..." min="0">
+        </div>
+
+        <div class="cash-chips">
+            <button type="button" class="chip chip-exact" onclick="isiUangPas()">Uang Pas</button>
+            <button type="button" class="chip" onclick="isiUang(50000)">50.000</button>
+            <button type="button" class="chip" onclick="isiUang(100000)">100.000</button>
+            <button type="button" class="chip" onclick="isiUang(150000)">150.000</button>
+            <button type="button" class="chip" onclick="isiUang(200000)">200.000</button>
+            <button type="button" class="chip" onclick="isiUang(300000)">300.000</button>
+        </div>
+
+        <button type="button" class="btn-pay" onclick="prosesBayar()">Selesaikan Pembayaran</button>
+        <button type="button" class="btn-reset" onclick="resetForm()">Reset Transaksi Baru</button>
+
+        <div id="statusBox" class="status-card">
+            <div class="status-title">
+                <span id="statusLabel">Status</span>
+                <span class="status-amount" id="statusNominal">Rp 0</span>
+            </div>
+            <div id="statusDesc" style="font-size: 0.82rem;"></div>
+            <button type="button" class="btn-print" id="btnPrint" onclick="window.print()" style="display:none;">🖨️ Cetak Struk</button>
+        </div>
+    </section>
+</main>
+
+<div id="toast" class="toast">Pesan notifikasi</div>
 
 <script>
     let totalBayarGlobal = 0;
-    let sudahDihitung = false;
+
+    // Jam Real-time & Generate Nomor Transaksi
+    function updateClock() {
+        const now = new Date();
+        document.getElementById("liveClock").innerText = now.toLocaleTimeString("id-ID", {
+            hour: "2-digit", minute: "2-digit", second: "2-digit"
+        }) + " WIB";
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    function generateTrxId() {
+        const rand = Math.floor(1000 + Math.random() * 9000);
+        document.getElementById("trxId").innerText = `TRX-#${rand} • Kasir: Admin`;
+    }
+    generateTrxId();
 
     function formatRupiah(angka) {
-        return "Rp " + angka.toLocaleString("id-ID");
+        return "Rp " + Math.round(angka).toLocaleString("id-ID");
     }
 
-    function hitungTotal() {
-        const nama = document.getElementById("namaBarang").value.trim();
-        const harga = parseFloat(document.getElementById("hargaBarang").value);
-        const jumlah = parseInt(document.getElementById("jumlahBeli").value);
+    function showToast(pesan) {
+        const toast = document.getElementById("toast");
+        toast.innerText = pesan;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3000);
+    }
 
-        if (!nama || isNaN(harga) || isNaN(jumlah) || harga < 0 || jumlah <= 0) {
-            alert("Mohon isi Nama Barang, Harga, dan Jumlah dengan benar!");
-            return;
-        }
+    function pilihBarang(nama, harga, qty) {
+        document.getElementById("namaBarang").value = nama;
+        document.getElementById("hargaBarang").value = harga;
+        document.getElementById("jumlahBeli").value = qty;
+        document.getElementById("statusBox").style.display = "none";
+        updateLive();
+        showToast(`Item "${nama}" dipilih`);
+    }
 
-        // 1. Hitung Subtotal
+    function ubahJumlah(delta) {
+        const inputQty = document.getElementById("jumlahBeli");
+        let val = parseInt(inputQty.value) || 1;
+        val = Math.max(1, val + delta);
+        inputQty.value = val;
+        updateLive();
+    }
+
+    // Kalkulasi Real-Time sesuai logika Flowgorithm
+    function updateLive() {
+        const nama = document.getElementById("namaBarang").value.trim() || "Item Alat Tulis";
+        const harga = parseFloat(document.getElementById("hargaBarang").value) || 0;
+        const jumlah = parseInt(document.getElementById("jumlahBeli").value) || 0;
+
         const subtotal = harga * jumlah;
         let persenDiskon = 0;
 
-        // 2. Penentuan Diskon (Nested IF sesuai Flowgorithm)
+        // Nested IF sesuai aturan tugas Flowgorithm
         if (subtotal >= 250000) {
             persenDiskon = 0.15;
         } else {
@@ -183,52 +674,82 @@
 
         const nominalDiskon = subtotal * persenDiskon;
         totalBayarGlobal = subtotal - nominalDiskon;
-        sudahDihitung = true;
 
+        // Update tampilan struk
+        document.getElementById("strukNama").innerText = nama;
+        document.getElementById("strukDetail").innerText = `${jumlah} x ${formatRupiah(harga)}`;
+        document.getElementById("strukSubtotalAtas").innerText = formatRupiah(subtotal);
         document.getElementById("txtSubtotal").innerText = formatRupiah(subtotal);
-        document.getElementById("txtDiskon").innerText = `${formatRupiah(nominalDiskon)} (${persenDiskon * 100}%)`;
+        document.getElementById("badgeDiskon").innerText = `${persenDiskon * 100}%`;
+        document.getElementById("txtDiskon").innerText = `- ${formatRupiah(nominalDiskon)}`;
         document.getElementById("txtTotal").innerText = formatRupiah(totalBayarGlobal);
-        document.getElementById("statusBox").style.display = "none";
+    }
+
+    function isiUangPas() {
+        if (totalBayarGlobal <= 0) {
+            showToast("Masukkan harga dan jumlah barang terlebih dahulu!");
+            return;
+        }
+        document.getElementById("uangBayar").value = totalBayarGlobal;
+    }
+
+    function isiUang(nominal) {
+        document.getElementById("uangBayar").value = nominal;
     }
 
     function prosesBayar() {
-        if (!sudahDihitung) {
-            alert("Klik 'Hitung Tagihan' terlebih dahulu!");
+        const nama = document.getElementById("namaBarang").value.trim();
+        const harga = parseFloat(document.getElementById("hargaBarang").value);
+        const jumlah = parseInt(document.getElementById("jumlahBeli").value);
+
+        if (!nama || isNaN(harga) || harga <= 0 || isNaN(jumlah) || jumlah <= 0) {
+            showToast("⚠️ Lengkapi nama, harga, dan jumlah barang terlebih dahulu!");
             return;
         }
 
         const uangBayar = parseFloat(document.getElementById("uangBayar").value);
         if (isNaN(uangBayar) || uangBayar < 0) {
-            alert("Masukkan nominal uang pembayaran dengan benar!");
+            showToast("⚠️ Masukkan nominal uang pembayaran yang valid!");
             return;
         }
 
         const statusBox = document.getElementById("statusBox");
+        const statusLabel = document.getElementById("statusLabel");
+        const statusNominal = document.getElementById("statusNominal");
+        const statusDesc = document.getElementById("statusDesc");
+        const btnPrint = document.getElementById("btnPrint");
+
         statusBox.style.display = "block";
 
-        // 3. Cek Kecukupan Uang (IF-ELSE sesuai Flowgorithm)
+        // Percabangan IF-ELSE Pembayaran sesuai Flowgorithm
         if (uangBayar >= totalBayarGlobal) {
             const selisihUang = uangBayar - totalBayarGlobal;
-            statusBox.className = "result-box success";
-            statusBox.innerHTML = `Transaksi Berhasil!<br>Kembalian: ${formatRupiah(selisihUang)}`;
+            statusBox.className = "status-card status-success";
+            statusLabel.innerText = "✅ KEMBALIAN";
+            statusNominal.innerText = formatRupiah(selisihUang);
+            statusDesc.innerText = `Tunai diterima: ${formatRupiah(uangBayar)}. Transaksi lunas.`;
+            btnPrint.style.display = "block";
         } else {
             const selisihUang = totalBayarGlobal - uangBayar;
-            statusBox.className = "result-box error";
-            statusBox.innerHTML = `Uang Pelanggan Kurang!<br>Kekurangan: ${formatRupiah(selisihUang)}`;
+            statusBox.className = "status-card status-error";
+            statusLabel.innerText = "❌ UANG KURANG";
+            statusNominal.innerText = formatRupiah(selisihUang);
+            statusDesc.innerText = `Tunai diterima: ${formatRupiah(uangBayar)}. Mohon tambahkan kekurangan pembayaran.`;
+            btnPrint.style.display = "none";
         }
     }
 
     function resetForm() {
         document.getElementById("namaBarang").value = "";
         document.getElementById("hargaBarang").value = "";
-        document.getElementById("jumlahBeli").value = "";
+        document.getElementById("jumlahBeli").value = 1;
         document.getElementById("uangBayar").value = "";
-        document.getElementById("txtSubtotal").innerText = "Rp 0";
-        document.getElementById("txtDiskon").innerText = "Rp 0 (0%)";
-        document.getElementById("txtTotal").innerText = "Rp 0";
         document.getElementById("statusBox").style.display = "none";
         totalBayarGlobal = 0;
-        sudahDihitung = false;
+        generateTrxId();
+        updateLive();
+        document.getElementById("strukNama").innerText = "Belum ada barang";
+        showToast("Form transaksi telah di-reset");
     }
 </script>
 
