@@ -13,7 +13,7 @@ Program simulasi sistem kasir sederhana berbasis flowchart menggunakan **Flowgor
 - [Pseudocode Program](#-pseudocode-program)
 - [Skenario Pengujian (Test Cases)](#-skenario-pengujian-test-cases)
 - [Cara Menjalankan Program](#-cara-menjalankan-program)
-- [Uji coba via web](Aplikasi%20kasir.html)
+- [Uji coba via web](Aplikasi%20Kasir.html)
 
 ---
 
