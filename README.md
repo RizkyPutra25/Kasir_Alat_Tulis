@@ -13,8 +13,7 @@ Program simulasi sistem kasir sederhana berbasis flowchart menggunakan **Flowgor
 - [Pseudocode Program](#-pseudocode-program)
 - [Skenario Pengujian (Test Cases)](#-skenario-pengujian-test-cases)
 - [Cara Menjalankan Program](#-cara-menjalankan-program)
-- [Uji coba via web](https://rizkyputra25.github.io/Kasir_Alat_Tulis/)
-
+- [Uji coba via web](https://rizkyputra25.github.io/Kasir_Alat_Tulis/Aplikasi%20Kasir.html)
 ---
 
 ## 🚀 Fitur & Alur Kerja Program
